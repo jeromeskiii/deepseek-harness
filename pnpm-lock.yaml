@@ -5190,7 +5190,7 @@ importers:
         specifier: workspace:^
         version: link:../../core/tools
 
-  packages/llm/glm:
+  packages/llm/llm-glm:
     dependencies:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
