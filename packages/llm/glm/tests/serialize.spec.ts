@@ -57,8 +57,7 @@ describe('serializeMessages (GLM-5.2-Agent trace scenarios)', () => {
 
   it('drops reasoning_content from a text-only final assistant turn', () => {
     const wire = serializeMessages([todoFinalAssistant()], ['text'])
-    expect(wire[0]).toEqual({ role: 'assistant', content: 'Build succeeds. The todo app is ready in `/workspace/todo-app`.' })
-    expect('reasoning_content' in wire[0]).toBe(false)
+    expect(wire).toEqual([{ role: 'assistant', content: 'Build succeeds. The todo app is ready in `/workspace/todo-app`.' }])
   })
 })
 
