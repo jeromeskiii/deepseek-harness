@@ -31,6 +31,7 @@ import type { CredentialRef } from '@deepseek-ai/dsh-credentials'
 import { idleWatchdog, timeoutOf } from '@deepseek-ai/dsh-timeout'
 import { catalogEntry, DEFAULT_GLM_MODEL_ID, GLM_CATALOG, supportsReasoningEffort } from './models.ts'
 import type { GlmCatalogModel } from './models.ts'
+export type { GlmCatalogModel } from './models.ts'
 import { parseSse } from './sse.ts'
 import { assertModelAccepts, serializeRequest } from './serialize.ts'
 import type { RequestDefaults } from './serialize.ts'
@@ -186,14 +187,14 @@ export class GlmAdapter extends LlmAdapter {
       ?? fallbackEntry?.contextWindow
       ?? connection.defaultContextWindow
     const maxTokens = configured?.maxTokens ?? fallbackEntry?.maxTokens ?? connection.maxTokens
-    const inputModalities = configured?.inputModalities ?? fallbackEntry?.inputModalities ?? ['text' as const]
     const effortful = configured?.supportsReasoningEffort
       ?? fallbackEntry?.supportsReasoningEffort
       ?? supportsReasoningEffort(model)
+    const entry = configured ?? fallbackEntry
     return Promise.resolve({
-      ...configured === undefined && fallbackEntry === undefined
+      ...entry === undefined
         ? { provider, id: model, name: model, inputModalities: ['text' as const] }
-        : modelInfo(provider, configured ?? fallbackEntry!),
+        : modelInfo(provider, entry),
       context: { contextWindow },
       defaultMaxTokens: maxTokens,
       reasoning: effortful

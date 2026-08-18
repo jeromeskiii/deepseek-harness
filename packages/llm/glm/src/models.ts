@@ -13,7 +13,7 @@ export interface GlmCatalogModel {
   /** Per-request output cap in tokens. */
   maxTokens: number
   /** Accepted request modalities; `['text']` is the floor every GLM chat model carries. */
-  inputModalities: readonly ModelModality[]
+  inputModalities: ModelModality[]
   /** Whether the model documents an effort scalar on the OpenAI-compatible path. */
   supportsReasoningEffort: boolean
   /** Whether the model accepts the Z.AI `web_search` tool. */

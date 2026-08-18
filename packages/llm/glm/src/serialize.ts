@@ -34,7 +34,7 @@ const ALLOWED_REASONING_EFFORTS = ['max', 'high'] as const
 type AllowedReasoningEffort = (typeof ALLOWED_REASONING_EFFORTS)[number]
 
 /** Validate one handoff effort against the Z.AI subset the adapter sends. */
-function reasoningEffort(effort: NonNullable<GenerateOptions['reasoningEffort']>): AllowedReasoningEffort {
+function reasoningEffort(effort: string): AllowedReasoningEffort {
   if (effort === 'max' || effort === 'high') return effort
   throw new LlmError(
     `Z.AI's GLM catalog accepts reasoning effort "max" or "high" on the OpenAI path; "${effort}" is reserved for other providers`,
@@ -117,7 +117,7 @@ function userContent(blocks: ContentBlock[], modelModalities: readonly ModelModa
         )
       }
       textOnly = false
-      parts.push({ type: 'image_url', image_url: { url: block.attachment.url ?? `attachment:${block.attachment.id}` } })
+      parts.push({ type: 'image_url', image_url: { url: `attachment:${block.attachment.attachmentId}` } })
     }
     // reasoning and tool-result blocks never appear inside a user message;
     // the serializer has already split them out before this runs.

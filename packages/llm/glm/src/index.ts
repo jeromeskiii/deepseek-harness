@@ -34,7 +34,6 @@ export {
 } from './adapter.ts'
 export type { GlmAdapterOptions, GlmCatalogModel, GlmConnectionOptions } from './adapter.ts'
 export type { RequestDefaults } from './serialize.ts'
-export type { GlmWireChunk as WireChunk, GlmWireError as WireError, GlmWireMessage as WireMessage, GlmWireRequest as WireRequest, GlmWireUsage as WireUsage } from './types.ts'
 export type * from './types.ts'
 export type * from './models.ts'
 export { supportsReasoningEffort } from './models.ts'
@@ -177,8 +176,8 @@ export function resolveAdapterOptions(config: Config, environment?: LaunchEnviro
       ?? environment?.get(BASE_URL_ENV)?.value
       ?? PUBLIC_BASE_URL,
     defaults: {
-      thinking: config.thinking,
-      reasoningEffort: config.reasoningEffort,
+      ...config.thinking !== undefined ? { thinking: config.thinking } : {},
+      ...config.reasoningEffort !== undefined ? { reasoningEffort: config.reasoningEffort } : {},
       defaultModel: config.defaultModel ?? DEFAULT_GLM_MODEL_ID,
     },
     maxTokens: config.maxTokens ?? DEFAULT_MAX_TOKENS,
@@ -255,7 +254,7 @@ export function apply(ctx: Context, config: Config): void {
   }
 
   installSettingsSection(ctx, NS, Config, config, {
-    setSource: (source) => {
+    setSource: (source: () => Config) => {
       current = source
     },
     onChange: ensureRegistrationFacts,
